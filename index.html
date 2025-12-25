@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday, Palak! ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --primary-pink: #fce7f3;
+            --deep-rose: #be185d;
+            --gold: #d4af37;
+            --paper-line-height: 2.5rem; /* Critical for lining up text */
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(-45deg, #fff1f2, #ffe4e6, #fae8ff, #f3e8ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            cursor: default;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fff1f2; }
+        ::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 4px; }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        /* --- REAL PAPER & INK STYLES --- */
+        .paper-texture {
+            /* Warmer base color */
+            background-color: #fcfbf7;
+            background-image: 
+                /* Subtle Vignette for depth */
+                radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.03) 100%),
+                /* Fold Creases */
+                linear-gradient(to right, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(0,0,0,0.02) 100%),
+                linear-gradient(to bottom, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(0,0,0,0.02) 100%),
+                /* Horizontal Lines */
+                linear-gradient(transparent 96%, #cad5e2 96%), 
+                /* Paper Texture Noise */
+                url("https://www.transparenttextures.com/patterns/cream-paper.png");
+            
+            background-size: 
+                100% 100%, /* Vignette */
+                100% 100%, /* Fold V */
+                100% 100%, /* Fold H */
+                100% var(--paper-line-height), /* Lines */
+                auto; /* Texture */
+            
+            box-shadow: 
+                /* Deep shadow for lift */
+                0 20px 50px rgba(0,0,0,0.15),
+                /* Subtle ambient shadow */
+                0 1px 3px rgba(0,0,0,0.1),
+                /* Inner highlight */
+                inset 0 0 60px rgba(255,255,255,0.5);
+                
+            position: relative;
+            border-radius: 2px 4px 2px 3px; /* Slightly irregular corners */
+            transform-style: preserve-3d;
+        }
+
+        /* The Red Margin Line - Responsive Position */
+        .paper-texture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 1.5rem; /* Mobile default */
+            width: 2px;
+            background-color: rgba(239, 68, 68, 0.2);
+            border-right: 1px solid rgba(239, 68, 68, 0.1); /* Double line effect */
+            z-index: 0;
+            filter: blur(0.5px); /* Ink bleed on line */
+        }
+        
+        /* Fold Simulation at bottom right */
+        .paper-texture::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 100px;
+            height: 30px;
+            background: rgba(0,0,0,0.1);
+            transform: skew(10deg) rotate(5deg);
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        @media (min-width: 768px) {
+            .paper-texture::before {
+                left: 3rem; /* Desktop width */
+            }
+        }
+
+        .ink-text {
+            font-family: 'Sacramento', cursive;
+            /* Real ink color (not pure black) with slight transparency */
+            color: rgba(20, 30, 48, 0.85); 
+            font-size: 1.5rem; 
+            line-height: var(--paper-line-height);
+            position: relative;
+            z-index: 1;
+            /* Ink Bleed Effect */
+            text-shadow: 0 0 1px rgba(20, 30, 48, 0.15); 
+            mix-blend-mode: multiply; /* Helps ink blend into texture */
+        }
+
+        @media (min-width: 768px) {
+            .ink-text {
+                font-size: 1.75rem; /* Larger on desktop */
+            }
+        }
+
+        .ink-highlight {
+            color: #be185d;
+            font-weight: bold;
+            text-shadow: 0 0 2px rgba(190, 24, 93, 0.2);
+        }
+
+        /* --- MAGIC CURSOR TRAIL --- */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #db2777;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fadeOut 1s forwards;
+            box-shadow: 0 0 10px #db2777, 0 0 20px #f472b6;
+        }
+
+        @media (max-width: 768px) {
+             /* Hide cursor trail on touch devices for performance */
+            .cursor-dot { display: none; }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0); }
+        }
+
+        /* --- ANIMATIONS --- */
+        .floating-heart {
+            position: fixed;
+            top: -10vh;
+            color: rgba(244, 114, 182, 0.4);
+            animation: float-down 10s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float-down {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+            will-change: opacity, visibility;
+        }
+        
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* --- COMPONENTS --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05), 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* 3D Tilt Class */
+        .tilt-element {
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .photo-frame {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .music-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+
+        /* --- CAKE ANIMATION --- */
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 200px;
+            margin: 0 auto;
+        }
+        
+        .cake-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to right, #fbcfe8, #f9a8d4, #fbcfe8);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .cake-layer {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            height: 20px;
+            background: #db2777;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .candle {
+            position: absolute;
+            bottom: 120px;
+            width: 12px;
+            height: 50px;
+            background: linear-gradient(to bottom, #fef3c7, #fde68a);
+            border-radius: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        
+        .candle::before { content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 2px; height: 10px; background: #333; }
+
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #fde047 0%, #ea580c 80%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 1s infinite alternate;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+            filter: drop-shadow(0 0 10px #f59e0b);
+        }
+        
+        .flame:hover { transform: translateX(-50%) scale(1.2); }
+        .flame.out { opacity: 0; }
+        
+        .smoke {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background: rgba(150, 150, 150, 0.3);
+            filter: blur(5px);
+            opacity: 0;
+            border-radius: 50%;
+        }
+        
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+        }
+
+        /* --- CAROUSEL --- */
+        .love-card {
+            min-width: 260px; /* Smaller min-width for mobile */
+            scroll-snap-align: center;
+        }
+
+        /* --- OVERLAY --- */
+        #entrance-overlay {
+            position: fixed;
+            inset: 0;
+            background: #fff1f2;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+            padding: 1rem;
+        }
+        
+        .cursor-type {
+            border-right: 3px solid #be185d;
+            animation: blink 0.75s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #be185d; }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #ec4899, #be185d);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.2s ease-out;
+        }
+
+        /* Mobile Adjustments for Interactive Buttons */
+        .interactive-controls {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+        
+        @media (max-width: 640px) {
+            .interactive-controls {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            .interactive-btn {
+                padding: 0.75rem !important; /* Smaller buttons on mobile */
+            }
+            .interactive-icon {
+                width: 1.25rem !important;
+                height: 1.25rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Scroll Progress -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- Audio Player -->
+    <audio id="bgm" loop>
+        <source src="https://pixabay.com/music/download/music-116199.mp3?filename=piano-moment-116199.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Entrance Overlay -->
+    <div id="entrance-overlay">
+        <div class="text-center animate-bounce">
+            <i data-lucide="gift" class="w-20 h-20 md:w-24 md:h-24 text-pink-500 mx-auto mb-4 md:mb-6 drop-shadow-xl"></i>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-serif text-pink-900 mb-6 md:mb-8 tracking-wide text-center">A surprise for Palak...</h2>
+        <button id="enter-btn" class="group bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold py-3 px-8 md:py-4 md:px-12 rounded-full shadow-2xl transition-all transform hover:scale-105 flex items-center gap-3 text-lg md:text-xl border-2 border-white/30">
+            <span>Tap to Open</span>
+            <i data-lucide="heart" class="w-5 h-5 md:w-6 md:h-6 fill-current group-hover:animate-ping"></i>
+        </button>
+    </div>
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container"></div>
+
+    <!-- Interactive Buttons Group -->
+    <div class="interactive-controls">
+        
+        <!-- Fireworks Button (NEW) -->
+        <button id="fireworks-btn" class="interactive-btn glass-card rounded-full p-4 text-amber-500 hover:text-amber-700 shadow-xl transition-transform hover:scale-110 active:scale-90 bg-amber-50/80" title="Celebration!">
+            <i data-lucide="sparkles" class="interactive-icon w-6 h-6 fill-amber-300"></i>
+        </button>
+
+        <!-- Send Love Button -->
+        <button id="send-love-btn" class="interactive-btn glass-card rounded-full p-4 text-rose-500 hover:text-rose-700 shadow-xl transition-transform hover:scale-110 active:scale-90" title="Send Love">
+            <i data-lucide="heart" class="interactive-icon w-6 h-6 fill-rose-500"></i>
+        </button>
+
+        <!-- Volume Slider Popup -->
+        <div id="volume-container" class="hidden bg-white/90 backdrop-blur rounded-lg p-3 shadow-xl transition-all">
+            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" class="w-24 md:w-32 accent-pink-500 cursor-pointer h-1.5 bg-gray-200 rounded-lg appearance-none">
+        </div>
+        
+        <!-- Music Control -->
+        <div class="glass-card rounded-full p-3 md:p-4 flex items-center gap-3 md:gap-4 shadow-2xl music-pulse border border-pink-200/50">
+            <button id="toggle-music" class="text-pink-600 hover:text-pink-800 transition">
+                <i data-lucide="pause" id="music-icon" class="interactive-icon w-5 h-5 md:w-6 md:h-6 fill-current"></i>
+            </button>
+            <button id="toggle-volume" class="text-pink-400 hover:text-pink-600 transition">
+                <i data-lucide="volume-2" class="interactive-icon w-4 h-4 md:w-5 md:h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <main class="relative z-10 pb-24">
+
+        <!-- HERO SECTION -->
+        <section class="min-h-[90vh] flex flex-col justify-center items-center text-center px-4 relative overflow-hidden pt-10">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            
+            <div class="fade-in-section is-visible z-10 max-w-5xl w-full">
+                <p class="text-pink-500 tracking-[0.3em] uppercase text-xs md:text-sm font-bold mb-6 animate-pulse">Today is extra special</p>
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-9xl text-pink-900 font-bold mb-6 md:mb-8 drop-shadow-md leading-tight break-words">
+                    <span id="typewriter-text" class="bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-rose-600"></span><span class="cursor-type"></span>
+                </h1>
+                <h2 class="text-4xl md:text-6xl handwritten text-gray-700 mt-4 md:mt-6 transform -rotate-2">Palak ❤️</h2>
+            </div>
+            
+            <div class="absolute bottom-8 animate-bounce text-pink-400">
+                <i data-lucide="chevron-down" class="w-8 h-8 md:w-10 md:h-10"></i>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CAKE SECTION -->
+        <section class="py-16 md:py-24 px-4 bg-white/30 backdrop-blur-sm border-y border-white/40">
+            <div class="max-w-md mx-auto text-center fade-in-section">
+                <h2 class="text-4xl md:text-5xl font-serif text-pink-900 mb-3">Make a Wish ✨</h2>
+                <p class="text-gray-600 mb-10 md:mb-14 text-base md:text-lg italic">Close your eyes and tap the flame!</p>
+                
+                <div class="cake-container mb-12 hover:scale-105 transition-transform duration-500 scale-90 md:scale-100">
+                    <div class="cake-body flex justify-center items-center">
+                         <span class="text-pink-800 font-serif text-xl z-20 font-bold tracking-widest">18</span>
+                    </div>
+                    <div class="cake-layer"></div>
+                    
+                    <!-- Candle -->
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                        <div class="smoke" id="smoke"></div>
+                    </div>
+                </div>
+
+                <div id="wish-message" class="opacity-0 transition-all duration-1000 transform translate-y-4 px-2">
+                    <p class="text-2xl md:text-3xl handwritten text-pink-700 font-bold drop-shadow-sm">May all your dreams come true! 💖</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LETTER SECTION -->
+        <section class="py-16 md:py-24 px-2 md:px-4 flex items-center justify-center">
+            <div class="max-w-3xl w-full fade-in-section">
+                
+                <!-- PAPER TEXTURE CONTAINER: Responsive padding -->
+                <div class="tilt-element paper-texture p-6 md:p-12 relative shadow-2xl transform rotate-1 mx-2 md:mx-0">
+                    
+                    <!-- Decorative tape -->
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-pink-200/90 rotate-[-2deg] shadow-sm backdrop-blur-sm z-20 opacity-90"></div>
+                    
+                    <!-- Header -->
+                    <div class="text-center mb-6 pt-2">
+                        <span class="text-[0.6rem] md:text-xs tracking-[0.3em] text-gray-400 uppercase font-sans">Confidential // 18th Birthday</span>
+                    </div>
+                    
+                    <!-- Body Text: Adjusted padding-left for red line -->
+                    <div class="ink-text pl-4 md:pl-10 pr-1 md:pr-2 text-justify md:text-left">
+                        <p class="mb-0">My Dearest Palak,</p>
+                        
+                        <p>
+                            meri pyaari Palak ❤️<br>
+                            sabse pehle to <span class="ink-highlight">happy 18th birthdayyyy</span> 🎂🎉<br>
+                            finallyyy tum 18 ki ho gayi 😌
+                        </p>
+
+                        <p>
+                            ab officially badi ho gayi ho, lekin mere liye tum hamesha wahi cute si Palak rahogi jo choti choti baaton pe smile kar deti hai 💖 sach bolu to tum meri life ka sabse best part ho.
+                        </p>
+
+                        <p>
+                            tumhari ek smile, ek “hmm”, ek “acha” bhi mera mood theek kar deta hai 😭❤️ tumhare saath baat karna, bina kisi reason ke hasna, ye sab mere favourite moments hain.
+                        </p>
+
+                        <p>
+                            tum sirf meri girlfriend nahi ho, tum meri comfort ho, meri peace ho aur wo insaan ho jinke saath future imagine karna easy lagta hai 🫶
+                        </p>
+
+                        <p>
+                            aaj tum 18 ki ho gayi ho, ek naya chapter start ho raha hai, bas itna kehna chahta hoon ki main hamesha tumhare saath hoon, chahe tum gussa ho, overthinking ho ya bina reason ke drama kar rahi ho 😄❤️
+                        </p>
+
+                        <p>
+                            bhagwan se sirf yehi wish karta hoon ki tum hamesha khush raho, successful raho aur tumhari smile hamesha meri wajah se ho ✨😉
+                        </p>
+
+                        <p>
+                            thank you Palak meri life mein aane ke liye, mujhe samajhne ke liye aur mujhe itna pyaar dene ke liye ❤️
+                        </p>
+
+                        <p>
+                            happy birthday meri jaan 💖<br>
+                            i love you sooo muchhh 🫶🥺
+                        </p>
+
+                        <p class="text-right mt-8 transform rotate-[-2deg]">
+                            Love always,<br>
+                            <span class="text-3xl ink-highlight">Vaibhav</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS I LOVE YOU (Horizontal Scroll) -->
+        <section class="py-16 md:py-20 px-4 overflow-hidden">
+            <div class="max-w-7xl mx-auto fade-in-section">
+                <h2 class="text-3xl md:text-5xl font-serif text-pink-900 mb-8 md:mb-12 text-center">Why You're Special</h2>
+                
+                <div class="flex overflow-x-auto pb-12 gap-6 md:gap-8 snap-x snap-mandatory px-4 md:justify-center scrollbar-hide" style="-ms-overflow-style: none; scrollbar-width: none;">
+                    
+                    <!-- Card 1 -->
+                    <div class="tilt-element love-card glass-card p-6 md:p-8 rounded-2xl shadow-lg border-t-8 border-pink-400 flex flex-col items-center text-center hover:bg-white/80 transition-colors">
+                        <div class="text-4xl md:text-5xl mb-6 transform hover:scale-125 transition-transform duration-300">🥰</div>
+                        <h4 class="font-bold text-lg md:text-xl text-pink-800 mb-3">Your Smile</h4>
+                        <p class="text-gray-600 text-sm md:text-base">It lights up the entire room and makes my day instantly better.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="tilt-element love-card glass-card p-6 md:p-8 rounded-2xl shadow-lg border-t-8 border-rose-400 flex flex-col items-center text-center hover:bg-white/80 transition-colors">
+                        <div class="text-4xl md:text-5xl mb-6 transform hover:scale-125 transition-transform duration-300">🌟</div>
+                        <h4 class="font-bold text-lg md:text-xl text-pink-800 mb-3">Your Kindness</h4>
+                        <p class="text-gray-600 text-sm md:text-base">You have the biggest heart and care so deeply for everyone.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="tilt-element love-card glass-card p-6 md:p-8 rounded-2xl shadow-lg border-t-8 border-pink-400 flex flex-col items-center text-center hover:bg-white/80 transition-colors">
+                        <div class="text-4xl md:text-5xl mb-6 transform hover:scale-125 transition-transform duration-300">🤣</div>
+                        <h4 class="font-bold text-lg md:text-xl text-pink-800 mb-3">Your Laugh</h4>
+                        <p class="text-gray-600 text-sm md:text-base">Hearing you laugh is the best sound in the world.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="tilt-element love-card glass-card p-6 md:p-8 rounded-2xl shadow-lg border-t-8 border-rose-400 flex flex-col items-center text-center hover:bg-white/80 transition-colors">
+                        <div class="text-4xl md:text-5xl mb-6 transform hover:scale-125 transition-transform duration-300">🦋</div>
+                        <h4 class="font-bold text-lg md:text-xl text-pink-800 mb-3">Just You</h4>
+                        <p class="text-gray-600 text-sm md:text-base">Everything about you is perfect to me.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY SECTION -->
+        <section class="min-h-screen py-16 md:py-24 px-4 bg-white/20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12 md:mb-16 fade-in-section">
+                    <h2 class="text-4xl md:text-5xl font-serif text-pink-900 mb-4">Beautiful Moments</h2>
+                    <p class="text-gray-600 italic text-lg">Collecting memories with you...</p>
+                </div>
+
+                <!-- PHOTOS GRID -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+                    
+                    <!-- Photo 1 -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl rotate-2 relative mx-auto w-full max-w-sm md:max-w-none">
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div> 
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-pink-200/80 rotate-[-5deg] shadow-sm"></div> <!-- Tape -->
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="WhatsApp Image 1.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">My happy place ❤️</p>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl -rotate-1 mt-0 md:mt-12 relative mx-auto w-full max-w-sm md:max-w-none">
+                         <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div>
+                         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-blue-100/80 rotate-[3deg] shadow-sm"></div>
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="WhatsApp Image 2.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">Stunning as always ✨</p>
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl rotate-3 relative mx-auto w-full max-w-sm md:max-w-none">
+                         <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div>
+                         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-yellow-100/80 rotate-[-2deg] shadow-sm"></div>
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="WhatsApp Image 3.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">pure beauty... 😍</p>
+                    </div>
+
+                    <!-- Photo 4 -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl -rotate-2 relative md:mt-8 mx-auto w-full max-w-sm md:max-w-none">
+                         <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div>
+                         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-purple-100/80 rotate-[4deg] shadow-sm"></div>
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="WhatsApp Image 4.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">Queen of my heart 👑</p>
+                    </div>
+
+                    <!-- Photo 5 -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl rotate-1 relative mx-auto w-full max-w-sm md:max-w-none">
+                         <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div>
+                         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-green-100/80 rotate-[-1deg] shadow-sm"></div>
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="WhatsApp Image 5.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">Everything I need 🌹</p>
+                    </div>
+
+                    <!-- Photo 6 (NEW) -->
+                    <div class="tilt-element fade-in-section photo-frame bg-white p-3 md:p-4 pb-12 md:pb-16 rounded-sm shadow-2xl -rotate-3 relative md:mt-12 mx-auto w-full max-w-sm md:max-w-none">
+                         <div class="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gray-300 shadow-inner z-20 border border-gray-400"></div>
+                         <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-8 bg-rose-200/80 rotate-[2deg] shadow-sm"></div>
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm mb-4 bg-gray-100 relative grayscale hover:grayscale-0 transition-all duration-700">
+                            <img src="whatsapp inage 6.jpeg" alt="Palak" class="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000">
+                        </div>
+                        <p class="handwritten text-2xl md:text-3xl text-center text-gray-600 absolute bottom-3 md:bottom-5 left-0 right-0 font-bold">Forever & Always 💖</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-10 text-center text-gray-600 bg-white/40 backdrop-blur-md border-t border-white/50 relative">
+            <p class="mb-2 font-serif text-2xl text-pink-900">Happy 18th Birthday, Palak 🎂</p>
+            <p class="text-sm tracking-wide">Made with <span class="text-red-500 animate-pulse inline-block text-lg">❤️</span> by Vaibhav</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- ENTRANCE & TYPEWRITER LOGIC ---
+        const overlay = document.getElementById('entrance-overlay');
+        const enterBtn = document.getElementById('enter-btn');
+        const bgm = document.getElementById('bgm');
+        
+        // Typewriter Config
+        const textToType = "Happy 18th Birthday";
+        const typeWriterElement = document.getElementById('typewriter-text');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < textToType.length) {
+                typeWriterElement.innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 150);
+            }
+        }
+
+        enterBtn.addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                setTimeout(typeWriter, 500);
+            }, 800);
+
+            bgm.play().then(() => {
+                isPlaying = true;
+                musicIcon.setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+            }).catch(e => console.log("Audio play failed:", e));
+
+            fireConfetti();
+        });
+
+        // --- MUSIC PLAYER LOGIC ---
+        const toggleMusicBtn = document.getElementById('toggle-music');
+        const musicIcon = document.getElementById('music-icon');
+        const volumeSlider = document.getElementById('volume-slider');
+        const toggleVolumeBtn = document.getElementById('toggle-volume');
+        const volumeContainer = document.getElementById('volume-container');
+        let isPlaying = false;
+
+        bgm.volume = 0.5;
+
+        toggleMusicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgm.pause();
+                musicIcon.setAttribute('data-lucide', 'play');
+                document.querySelector('.music-pulse').style.animation = 'none';
+            } else {
+                bgm.play();
+                musicIcon.setAttribute('data-lucide', 'pause');
+                document.querySelector('.music-pulse').style.animation = 'pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite';
+            }
+            lucide.createIcons();
+            isPlaying = !isPlaying;
+        });
+
+        toggleVolumeBtn.addEventListener('click', () => {
+            volumeContainer.classList.toggle('hidden');
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            bgm.volume = e.target.value;
+        });
+
+        // --- CAKE INTERACTION ---
+        const flame = document.getElementById('flame');
+        const smoke = document.getElementById('smoke');
+        const wishMessage = document.getElementById('wish-message');
+        let isBlown = false;
+
+        flame.addEventListener('click', () => {
+            if (!isBlown) {
+                flame.classList.add('out');
+                smoke.style.animation = 'float-up 2s ease-out forwards';
+                smoke.style.opacity = '1';
+                fireConfetti();
+                wishMessage.classList.remove('opacity-0');
+                isBlown = true;
+            }
+        });
+
+        // --- CONFETTI & FIREWORKS LOGIC ---
+        
+        function fireConfetti() {
+            const count = 200;
+            const defaults = { origin: { y: 0.7 } };
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // New Fireworks Function
+        function launchFireworks() {
+            const duration = 3000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Random explosions
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.3, 0.7), y: Math.random() - 0.2 } 
+                }));
+            }, 250);
+        }
+
+        // New Birthday Text Popup Function
+        function showCelebrationText() {
+            const container = document.createElement('div');
+            container.className = 'fixed inset-0 flex items-center justify-center z-[100] pointer-events-none transition-all duration-700 ease-out transform scale-0 opacity-0 px-4';
+            
+            // Text container with glass effect
+            const text = document.createElement('div');
+            text.className = 'text-center bg-white/90 backdrop-blur-md p-8 md:p-12 rounded-3xl border-4 border-pink-300 shadow-2xl';
+            
+            text.innerHTML = `
+                <h1 class="text-4xl md:text-6xl font-serif text-pink-500 mb-2">Happy Birthday</h1>
+                <h2 class="text-5xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-pink-600 drop-shadow-sm font-serif">Palak! 🎂</h2>
+            `;
+            
+            container.appendChild(text);
+            document.body.appendChild(container);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                container.classList.remove('scale-0', 'opacity-0');
+                container.classList.add('scale-100', 'opacity-100');
+            });
+
+            // Animate out after delay
+            setTimeout(() => {
+                container.classList.remove('scale-100', 'opacity-100');
+                container.classList.add('scale-150', 'opacity-0'); // Scale up and fade out
+                setTimeout(() => container.remove(), 700);
+            }, 2500);
+        }
+
+        // --- OBSERVER FOR FADE IN ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+        // --- FLOATING HEARTS ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 500);
+
+        // --- MAGIC MOUSE TRAIL ---
+        // Only on desktop to save mobile performance
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                const dot = document.createElement('div');
+                dot.classList.add('cursor-dot');
+                dot.style.left = e.pageX + 'px';
+                dot.style.top = e.pageY + 'px';
+                document.body.appendChild(dot);
+                
+                setTimeout(() => {
+                    dot.remove();
+                }, 1000);
+            });
+        }
+
+        // --- 3D TILT EFFECT ---
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            document.querySelectorAll('.tilt-element').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                });
+            });
+        }
+
+        // --- SCROLL PROGRESS BAR ---
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // --- SEND LOVE BUTTON ---
+        document.getElementById('send-love-btn').addEventListener('click', () => {
+            const heart = confetti.shapeFromText({ text: '❤️', scalar: 3 });
+            confetti({
+                shapes: [heart],
+                scalar: 2,
+                particleCount: 30,
+                spread: 100,
+                origin: { y: 1 },
+                startVelocity: 60,
+                gravity: 0.8
+            });
+        });
+
+        // --- FIREWORKS BUTTON ---
+        document.getElementById('fireworks-btn').addEventListener('click', () => {
+            launchFireworks();
+            showCelebrationText(); // Triggers the new text animation
+        });
+
+    </script>
+    <style>
+        /* Smoke Animation */
+        @keyframes float-up {
+            0% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+            100% { transform: translateX(-50%) translateY(-50px) scale(2); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
